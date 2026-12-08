@@ -1,19 +1,21 @@
-const username        = document.querySelector("#username");
-const bio             = document.querySelector("#bio");
-const hobbies         = document.querySelector("#hobbies");
-const likesSpan       = document.querySelector("#likes");
-const nameInput       = document.querySelector("#nameInput");
-const avatar          = document.querySelector("#avatar");
-const changeNameBtn   = document.querySelector("#changeNameBtn");
-const likeBtn         = document.querySelector("#likeBtn");
-const toggleBioBtn    = document.querySelector("#toggleBioBtn");
+const username         = document.querySelector("#username");
+const bio              = document.querySelector("#bio");
+const hobbies          = document.querySelector("#hobbies");
+const likesSpan        = document.querySelector("#likes");
+const nameInput        = document.querySelector("#nameInput");
+const avatar           = document.querySelector("#avatar");
+const changeNameBtn    = document.querySelector("#changeNameBtn");
+const likeBtn          = document.querySelector("#likeBtn");
+const toggleBioBtn     = document.querySelector("#toggleBioBtn");
 const toggleHobbiesBtn = document.querySelector("#toggleHobbiesBtn");
-const changePhotoBtn  = document.querySelector("#changePhotoBtn");
-const themeBtn        = document.querySelector("#themeBtn");
-const resetBtn        = document.querySelector("#resetBtn");
+const changePhotoBtn   = document.querySelector("#changePhotoBtn");
+const themeBtn         = document.querySelector("#themeBtn");
+const resetBtn         = document.querySelector("#resetBtn");
 
+const photos = ["images/scale_1200.webp", "images/image2.webp"];
 let likes = 0;
 let photo = 0;
+
 changeNameBtn.addEventListener("click", () => {
   username.textContent = "Мария";
 });
@@ -24,7 +26,7 @@ likeBtn.addEventListener("click", () => {
 });
 
 nameInput.addEventListener("input", () => {
-    username.textContent = nameInput.value;
+  username.textContent = nameInput.value || "Татьяна";
 });
 
 toggleBioBtn.addEventListener("click", () => {
@@ -36,15 +38,14 @@ toggleHobbiesBtn.addEventListener("click", () => {
 });
 
 changePhotoBtn.addEventListener("click", () => {
-  const photos = ["images/scale_1200.png",
-  "images/image2.png"];
-   photo = (photo + 1) % photos.length;
-   avatar.src = photos[photo];
+  photo = (photo + 1) % photos.length;
+  avatar.src = photos[photo];
 });
 
 themeBtn.addEventListener("click", () => {
   document.body.classList.toggle("dark");
 });
+
 resetBtn.addEventListener("click", () => {
   likes = 0;
   likesSpan.textContent = likes;
@@ -54,9 +55,5 @@ resetBtn.addEventListener("click", () => {
   avatar.src = photos[0];
   bio.classList.remove("hidden");
   hobbies.classList.add("hidden");
-});
-document.querySelectorAll("button").forEach((btn) => {
-  btn.addEventListener("mouseover", () => {
-    btn.title = "Подсказка";
-  });
+  document.body.classList.remove("dark");
 });
