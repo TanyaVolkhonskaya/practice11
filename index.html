@@ -2,20 +2,27 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Профиль</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личная страница-визитка Татьяны, фронтенд-разработчика.">
+  <title>Профиль Татьяны — Фронтенд-разработчик</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <div class="profile-card">
-    <img id="avatar" src="images/scale_1200.png">
-    <h2 id="username">Татьяна</h2>
+    <!-- Добавили alt, width и height (защита от прыжков верстки) и fetchpriority для ускорения -->
+    <img id="avatar" src="images/scale_1200.png" alt="Фотография профиля Татьяны" width="300" height="300" fetchpriority="high">
+    
+    <!-- Поменяли h2 на h1 (главный заголовок страницы) -->
+    <h1 id="username">Татьяна</h1>
     <p id="bio">Я учусь на фронтенд-разработчика.</p>
 
     <div id="hobbies" class="hidden">
       <p>Хобби: чтение, программирование</p>
     </div>
 
+    <!-- Добавили label для поля ввода -->
+    <label for="nameInput" class="sr-only">Новое имя:</label>
     <input id="nameInput" placeholder="Новое имя">
     <p>Лайки: <span id="likes">0</span></p>
 
@@ -24,7 +31,7 @@
     <button id="toggleBioBtn">Скрыть био</button>
     <button id="toggleHobbiesBtn">Показать хобби</button>
     <button id="changePhotoBtn">Сменить фото</button>
-    <button id="themeBtn">Тема</button>
+    <button id="themeBtn" aria-label="Переключить тему">Тема</button>
     <button id="resetBtn">Сброс</button>
   </div>
 </body>

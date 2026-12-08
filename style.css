@@ -39,3 +39,20 @@ button {
 }
 
 .hidden { display: none; }
+
+h1 { 
+  font-size: 1.5em; 
+  margin: 12px 0; 
+}
+
+/* Класс для скрытия элемента визуально, но оставления его для скринридеров */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
